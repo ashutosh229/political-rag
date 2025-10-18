@@ -119,7 +119,7 @@ class DataScrapingOrchestrator:
             logger.error(traceback.format_exc())
         
         finally:
-            scraper_duration = (datetime.utcnow() - scraper_start_time).total_seconds()
+            scraper_duration = (datetime.now(datetime.UTC) - scraper_start_time).total_seconds()
             logger.info(f"\n{'─' * 80}")
             logger.info(f"✅ {scraper_type.upper()} scraper complete")
             logger.info(f"   Duration: {scraper_duration:.2f}s")
@@ -235,7 +235,7 @@ class DataScrapingOrchestrator:
     
     def _print_final_report(self):
         """Print final statistics report"""
-        end_time = datetime.utcnow()
+        end_time = datetime.now(datetime.UTC)
         duration = (end_time - self.stats['start_time']).total_seconds()
         
         logger.info(f"\n{'=' * 80}")
